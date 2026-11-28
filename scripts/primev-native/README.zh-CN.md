@@ -80,3 +80,17 @@ cast receipt --rpc-url "$EXEC" "$TX_HASH"
 ## 解密门槛
 
 Keyper 只接受本地配置指定的签名 GossipSub sequencer。官方 bidder 验证原始 preconfirmation，Keyper 再校验 bidder 和 provider 签名，并对同一个 bid digest、区块、交易顺序和解密 identity 统计三个不同的已配置 provider。重复签名只占一个名额。第三份有效承诺确认后，Keyper 将该批次交给原生 Shutter 门限解密服务。该本地配置以官方 bidder 和指定 sequencer 为承诺数据来源。
+
+## 持续来单实验
+
+持续来单驱动使用同一个本地 Keyper/Primev 环境，并为每次运行重启 bidder、provider、Keyper 和 sequencer、部署独立的 DirectMarket。准备执行链时统一设置 Cancun、60,000,000 区块 gas 上限及 1 秒出块。执行链监听 18546，结算链监听 18547。在运行驱动前执行：
+
+```bash
+PRIMEV_BLOCK_SECONDS=1 scripts/primev-native.sh setup runs/primev-native runs/primev-native-env "$FOUNDRY_BIN"
+```
+
+默认 PostgreSQL 来自 Docker。使用本机 PostgreSQL 16 的机器也可设置 `PRIMEV_POSTGRES_BIN` 指向包含 `initdb`、`pg_ctl`、`psql` 和 `createdb` 的绝对目录。相同的 setup 命令将在 devnet 私有目录初始化数据集群并仅监听 127.0.0.1:15432。数据库名称、三个 keyper 的表结构和连接协议在两种部署方式中相同。运行结束后可用 `"$PRIMEV_POSTGRES_BIN/pg_ctl" -D runs/primev-native-env/pgdata stop` 停止本机数据库。
+
+每次实验先按独立钱包签好原始交易。驱动确认 bidder 实际连接三家指定 provider、它们均已注册、eon 公钥已经发布。主实验测量普通本地中继转发至定时出块 Anvil 的成交。每个成交批次由同一 Keyper 对同一 bid scope 核验的三份不同 provider 签名支持。观测补丁输出 bid 的交易哈希顺序、签名、过窗和 tick 事件；同一交易不得因未及时成交由客户端重新发单。原生 sequencer 默认的最长纳入窗口为 30 个执行块，超期被标为终止。
+
+每次的 `native/` 子目录包含订单编号至交易哈希的映射、部署回执、就绪拓扑、原生事件和各单 EVM 回执。`inclusion-checks.json` 将承诺区块和顺序与实际区块、交易索引逐批对照。启动和协议组件的完整日志另存本机 `runs/primev-native/run-logs/` 对应目录。

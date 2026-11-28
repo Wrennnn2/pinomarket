@@ -35,10 +35,10 @@ index 954fc42..4a15666 100644
 +    PRIMARY KEY (bid_scope, provider_address)
 +);
 diff --git a/rolling-shutter/keyperimpl/primev/handler.go b/rolling-shutter/keyperimpl/primev/handler.go
-index 0cae991..03e4429 100644
+index 0cae991..37f0796 100644
 --- a/rolling-shutter/keyperimpl/primev/handler.go
 +++ b/rolling-shutter/keyperimpl/primev/handler.go
-@@ -1,90 +1,230 @@
+@@ -1,90 +1,233 @@
  package primev
  
  import (
@@ -135,13 +135,13 @@ index 0cae991..03e4429 100644
 +	c, ok := msg.(*p2pmsg.Commitment)
 +	if !ok || p2p.MessageAuthor(ctx) != h.sequencer {
 +		return verifiedCommitment{}, fmt.Errorf("commitment must come from the configured signed GossipSub sequencer")
-+	}
-+	if c.InstanceId != h.instanceID || c.BlockNumber <= 0 || len(c.Identities) == 0 ||
-+		len(c.Identities) != len(c.TxHashes) || c.DecayEndTimestamp < time.Now().UnixMilli() {
-+		return verifiedCommitment{}, fmt.Errorf("invalid commitment instance, block, transaction list, or expiry")
  	}
 -	if commitment.GetInstanceId() != h.config.InstanceID {
 -		return pubsub.ValidationReject, errors.Errorf("instance ID mismatch (want=%d, have=%d)", h.config.InstanceID, commitment.GetInstanceId())
++	if c.InstanceId != h.instanceID || c.BlockNumber <= 0 || len(c.Identities) == 0 ||
++		len(c.Identities) != len(c.TxHashes) || c.DecayEndTimestamp < time.Now().UnixMilli() {
++		return verifiedCommitment{}, fmt.Errorf("invalid commitment instance, block, transaction list, or expiry")
++	}
 +	bidder, bidDigest, err := recoverPrimevSigner(c.ReceivedBidDigest, c.ReceivedBidSignature)
 +	if err != nil || bidder != h.bidder {
 +		return verifiedCommitment{}, fmt.Errorf("invalid configured bidder signature")
@@ -213,8 +213,7 @@ index 0cae991..03e4429 100644
 +	c := v.msg
 +	err = h.dbpool.BeginFunc(ctx, func(tx pgx.Tx) error {
 +		eon, err := corekeyperdatabase.New(tx).GetEonForBlockNumber(ctx, c.BlockNumber)
- 		if err != nil {
--			return nil, err
++		if err != nil {
 +			return err
 +		}
 +		for i, identity := range v.identities {
@@ -223,14 +222,15 @@ index 0cae991..03e4429 100644
 +			if err != nil {
 +				return err
 +			}
- 		}
--		identityPreimages = append(identityPreimages, identityPreimage)
++		}
 +		_, err = tx.Exec(ctx, `INSERT INTO commitment (tx_hashes, provider_address, commitment_signature, commitment_digest, block_number)
 +			VALUES ($1, $2, $3, $4, $5) ON CONFLICT DO NOTHING`,
 +			v.txHashes, v.provider.Hex(), c.CommitmentSignature, c.CommitmentDigest, c.BlockNumber)
-+		if err != nil {
+ 		if err != nil {
+-			return nil, err
 +			return err
-+		}
+ 		}
+-		identityPreimages = append(identityPreimages, identityPreimage)
 +		_, err = tx.Exec(ctx, `INSERT INTO primev_commitment_votes (bid_scope, provider_address)
 +			VALUES ($1, $2) ON CONFLICT DO NOTHING`, v.scope, v.provider.Hex())
 +		if err != nil {
@@ -239,13 +239,16 @@ index 0cae991..03e4429 100644
 +		return tx.QueryRow(ctx, `SELECT count(*) FROM primev_commitment_votes
 +			WHERE bid_scope = $1 AND provider_address = ANY($2::text[])`, v.scope, h.providerNames).Scan(&votes)
 +	})
-+	if err != nil || votes < requiredProviders {
-+		return nil, err
++	if err == nil {
++		fmt.Printf("OPEN_LOOP vote %d %d %s %s %s %s %s\n", time.Now().UnixNano(), c.BlockNumber, v.scope, v.provider.Hex(), c.CommitmentDigest, c.CommitmentSignature, strings.Join(v.txHashes, ","))
  	}
 -
 -	decryptionTrigger := &epochkghandler.DecryptionTrigger{
 -		BlockNumber:       uint64(commitment.BlockNumber),
 -		IdentityPreimages: identityPreimages,
++	if err != nil || votes < requiredProviders {
++		return nil, err
++	}
 +	// Shutter validates shares in identity order. Keep the signed bid order intact.
 +	ordered := slices.Clone(v.identities)
 +	slices.SortFunc(ordered, func(a, b identitypreimage.IdentityPreimage) int {

@@ -86,7 +86,8 @@ def start_anvil(work, binary, url, port, chain):
     state = work / f"anvil-{chain}.json"
     if existing is None:
         pid = start_process([binary, "--host", "127.0.0.1", "--port", str(port),
-                             "--chain-id", str(chain), "--hardfork", "prague",
+                             "--chain-id", str(chain), "--hardfork", "cancun" if chain == 31337 else "prague",
+                             "--gas-limit", "60000000",
                              "--state", state, "--state-interval", "1"],
                             work / f"anvil-{chain}.log")
         write(work / f"anvil-{chain}.pid", f"{pid}\n")
@@ -95,7 +96,38 @@ def start_anvil(work, binary, url, port, chain):
         raise RuntimeError(f"unexpected execution node at {url}")
 
 
-def postgres():
+def pg_command(tool, *args):
+    local = os.environ.get("PRIMEV_POSTGRES_BIN")
+    if local:
+        return command(pathlib.Path(local) / tool, "-h", "127.0.0.1", "-p", "15432", "-U", "shutter",
+                       *args, env=dict(os.environ, PGPASSWORD="primev-local"))
+    return command("docker", "exec", PG, tool, "-U", "shutter", *args)
+
+
+def postgres(work):
+    local = os.environ.get("PRIMEV_POSTGRES_BIN")
+    if local:
+        pg = pathlib.Path(local)
+        data = work / "pgdata"
+        if not (data / "PG_VERSION").exists():
+            password = work / "keys" / "postgres.password"
+            write(password, "primev-local\n")
+            command(pg / "initdb", "-D", data, "-U", "shutter", "--auth-host=scram-sha-256",
+                    "--auth-local=trust", "--pwfile", password, "--locale=C", "--encoding=UTF8")
+        if subprocess.run([pg / "pg_ctl", "-D", data, "status"], capture_output=True).returncode:
+            command(pg / "pg_ctl", "-D", data, "-l", work / "postgres.log", "-o",
+                    f"-p 15432 -h 127.0.0.1 -k {shlex.quote(str(work))}", "-w", "start")
+    else:
+        docker_postgres()
+    await_ready(lambda: pg_command("pg_isready"), "PostgreSQL")
+    for i in range(1, 4):
+        name = f"keyper_{i}"
+        if not pg_command("psql", "-d", "postgres", "-Atc",
+                          f"select 1 from pg_database where datname = '{name}'").strip():
+            pg_command("createdb", name)
+
+
+def docker_postgres():
     exists = command("docker", "ps", "-aq", "--filter", f"name=^{PG}$").strip()
     if not exists:
         command("docker", "run", "-d", "--name", PG, "-p", "127.0.0.1:15432:5432",
@@ -104,13 +136,6 @@ def postgres():
                 "postgres:16-alpine")
     elif command("docker", "inspect", "--format", "{{.State.Running}}", PG).strip() != "true":
         command("docker", "start", PG)
-    await_ready(lambda: command("docker", "exec", PG, "pg_isready", "-U", "shutter"), "PostgreSQL")
-    for i in range(1, 4):
-        name = f"keyper_{i}"
-        exists = command("docker", "exec", PG, "psql", "-U", "shutter", "-d", "postgres",
-                         "-Atc", f"select 1 from pg_database where datname = '{name}'").strip()
-        if not exists:
-            command("docker", "exec", PG, "createdb", "-U", "shutter", name)
 
 
 def beacon_metadata(work):
@@ -245,7 +270,7 @@ def activate_shutter(work, foundry, admin, keypers, deployed):
     head = int(rpc(EXEC, "eth_blockNumber"), 16)
     if head < activation:
         rpc(EXEC, "anvil_mine", [hex(activation-head)])
-    rpc(EXEC, "anvil_setIntervalMining", [2])
+    rpc(EXEC, "anvil_setIntervalMining", [int(os.environ.get("PRIMEV_BLOCK_SECONDS", "2"))])
 
 
 def call(cast, address, signature, *args):
@@ -345,7 +370,7 @@ def configurations(work, native, keys, keypers, settlement, deployed):
             config["bootnodes"] = [primev_boot]
         # JSON is a YAML subset understood by the native urfave YAML config reader.
         save_json(cfg / (name + ".yaml"), config)
-    env = {"RPC_PORT": "18545", "API_PORT": "18080", "UPSTREAM_RPC_URL": EXEC.replace("http:", "ws:"),
+    env = {"PRIMEV_BOOTNODE_ADDR": "127.0.0.1:13512", "RPC_PORT": "18545", "API_PORT": "18080", "UPSTREAM_RPC_URL": EXEC.replace("http:", "ws:"),
            "GRPC_ADDR": "127.0.0.1:13524", "PRIMEV_PROVIDER_GRPC": "127.0.0.1:13624,127.0.0.1:13724,127.0.0.1:13824",
            "INSTANCE_ID": "42", "P2P_PORT": "23003", "BIDDER_NODE_ADDRESS": keys["bidder"]["Address"],
            "PRIMEV_PROVIDER_ADDRESSES": ",".join(keys[name]["Address"] for name in PROVIDERS),
@@ -355,7 +380,7 @@ def configurations(work, native, keys, keypers, settlement, deployed):
     write(cfg / "local.env", "".join(f"{k}={shlex.quote(v)}\n" for k, v in env.items()))
     for i in range(1, 4):
         name = f"keyper_{i}"
-        initialized = command("docker", "exec", PG, "psql", "-U", "shutter", "-d", name, "-Atc",
+        initialized = pg_command("psql", "-d", name, "-Atc",
                               "select to_regclass('primev_commitment_votes') is not null").strip() == "t"
         if not initialized:
             command(shutter, "primevkeyper", "initdb", "--config", cfg / f"keyper-{i}.toml")
@@ -372,7 +397,6 @@ def main():
         (args.work, args.native, args.foundry, args.shutter_contracts))
     work.mkdir(parents=True, exist_ok=True)
     (work / "keys").mkdir(exist_ok=True)
-    postgres()
     start_anvil(work, foundry / "anvil", EXEC, 18546, 31337)
     start_anvil(work, foundry / "anvil", SETTLEMENT, 18547, 31338)
     beacon_metadata(work)
@@ -393,8 +417,10 @@ def main():
     print("Three providers registered and bidder funded.", flush=True)
     deployed = deploy(work, native, shutter_contracts, foundry, keys["admin"], keypers, "Shutter", EXEC)
     activate_shutter(work, foundry, keys["admin"], keypers, deployed)
+    postgres(work)
     configurations(work, native, keys, keypers, settlement, deployed)
     save_json(work / "ready.json", {"execution_rpc": EXEC, "settlement_rpc": SETTLEMENT,
+                                   "pg_backend": "local" if os.getenv("PRIMEV_POSTGRES_BIN") else "docker",
                                    "providers": providers, "keyper_databases": ["keyper_1", "keyper_2", "keyper_3"],
                                    "settlement": settlement, "shutter": deployed, "shutter_eon": 1})
     print(f"Local configuration and Keyper databases ready at {work / 'config'}.", flush=True)

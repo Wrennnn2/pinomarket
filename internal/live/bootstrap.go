@@ -17,6 +17,7 @@ import (
 )
 
 type InitOptions struct {
+	ExtraWallets                                                        int
 	DirectBatch                                                         bool
 	Nodes, Threshold, QueueCapacity, ServiceCapacity, BasePort, APIPort int
 	WindowBlocks                                                        int64
@@ -29,6 +30,9 @@ type InitOptions struct {
 }
 
 func InitNetwork(dir string, o InitOptions) (Manifest, error) {
+	if o.ExtraWallets < 0 || (o.ExtraWallets > 0 && !o.EVM) {
+		return Manifest{}, errors.New("extra wallets require EVM mode and a nonnegative count")
+	}
 	if err := validateEVMListingPolicy(o.EVM, o.EVMListing); err != nil {
 		return Manifest{}, err
 	}
@@ -111,7 +115,11 @@ func InitNetwork(dir string, o InitOptions) (Manifest, error) {
 			m.Peers[i].IngressKey, ingressPrivate[i] = ingressPub, ingressKey
 		}
 	}
-	for _, owner := range []string{"alice", "bob", "carol", "seller"} {
+	owners := []string{"alice", "bob", "carol", "seller"}
+	for i := 0; i < o.ExtraWallets; i++ {
+		owners = append(owners, fmt.Sprintf("trader-%d", i))
+	}
+	for _, owner := range owners {
 		pub, key, e := ed25519.GenerateKey(rand.Reader)
 		if e != nil {
 			return Manifest{}, e

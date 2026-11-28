@@ -22,7 +22,7 @@ index 67f0042..b452429 100644
  	}
  
 diff --git a/sequencer/bidder/bidder.go b/sequencer/bidder/bidder.go
-index 05e54b7..5787033 100644
+index 05e54b7..684e0a1 100644
 --- a/sequencer/bidder/bidder.go
 +++ b/sequencer/bidder/bidder.go
 @@ -25,6 +25,7 @@ const (
@@ -43,8 +43,21 @@ index 05e54b7..5787033 100644
  			transactionsForBid = append(transactionsForBid, tx)
  			hashesForBid = append(hashesForBid, common.BytesToHash(tx.EncryptedTx.TxHash))
  		} else {
+@@ -78,6 +82,12 @@ func (bm *BidManager) CreateBidFromInitTransactions(blockNumber uint64) (*bidder
+ 			Msg("Failed to update transaction statuses for blocked transactions")
+ 	}
+ 
++	if err == nil {
++		for _, hash := range blockedTransaction {
++			fmt.Printf("OPEN_LOOP expired %d %s\n", time.Now().UnixNano(), hash.Hex())
++		}
++	}
++
+ 	bid, err := bm.createBidForBlock(blockNumber, transactionsForBid, hashesForBid)
+ 	if err != nil {
+ 		log.Error().
 diff --git a/sequencer/main.go b/sequencer/main.go
-index b36400a..a4868b3 100644
+index b36400a..53e0772 100644
 --- a/sequencer/main.go
 +++ b/sequencer/main.go
 @@ -5,6 +5,7 @@ import (
@@ -119,18 +132,27 @@ index b36400a..a4868b3 100644
  
  	go func() {
  		zlog.Info().Msg("Sequencer core module running")
-@@ -196,8 +202,8 @@ func (s *Sequencer) Start(ctx context.Context, runner service.Runner) error {
+@@ -174,6 +180,7 @@ func (s *Sequencer) Start(ctx context.Context, runner service.Runner) error {
+ 					Msg("Transaction handler status")
+ 
+ 			case <-bidTicker.C:
++				fmt.Printf("OPEN_LOOP tick %d\n", time.Now().UnixNano())
+ 				currentBlock, err := s.rpcServer.Encryptor.GetCurrentBlockNumber()
+ 				if err != nil {
+ 					zlog.Error().Err(err).Msg("Failed to get current block number")
+@@ -196,8 +203,9 @@ func (s *Sequencer) Start(ctx context.Context, runner service.Runner) error {
  						Str("slash_amount", bid.SlashAmount).
  						Msg("Bid created")
  
 -					ctx, cancel := context.WithTimeout(context.Background(), 2*time.Minute)
 -					commitments, err := bidManager.SubmitBidGRPC(ctx, s.grpcAddr, bid)
++					fmt.Printf("OPEN_LOOP bid %d %d %s\n", time.Now().UnixNano(), bid.GetBlockNumber(), strings.Join(bid.GetTxHashes(), ","))
 +					bidCtx, cancel := context.WithTimeout(ctx, 2*time.Minute)
 +					commitments, err := bidManager.SubmitBidGRPC(bidCtx, s.grpcAddr, bid)
  					cancel()
  					if err != nil || len(commitments) == 0 {
  						zlog.Error().Err(err).Msg("Failed to submit bid to gRPC server")
-@@ -213,14 +219,19 @@ func (s *Sequencer) Start(ctx context.Context, runner service.Runner) error {
+@@ -213,14 +221,19 @@ func (s *Sequencer) Start(ctx context.Context, runner service.Runner) error {
  					zlog.Debug().Int("commitment_count", len(commitments)).Msg("Received commitments from gRPC server")
  
  					for _, c := range commitments {
@@ -152,7 +174,7 @@ index b36400a..a4868b3 100644
  							InstanceId:           s.instanceId,
  							TxHashes:             c.GetTxHashes(),
  							BidAmount:            c.GetBidAmount(),
-@@ -237,6 +248,7 @@ func (s *Sequencer) Start(ctx context.Context, runner service.Runner) error {
+@@ -237,6 +250,7 @@ func (s *Sequencer) Start(ctx context.Context, runner service.Runner) error {
  							SlashAmount:          c.GetSlashAmount(),
  							Identities:           identityPrefixes,
  						})
@@ -160,7 +182,7 @@ index b36400a..a4868b3 100644
  						if err != nil {
  							zlog.Error().Err(err).Msg("Failed to send commitment to keypers")
  							continue
-@@ -369,6 +381,11 @@ func readFromEnv() (*SequencerConfig, error) {
+@@ -369,6 +383,11 @@ func readFromEnv() (*SequencerConfig, error) {
  		return nil, fmt.Errorf("failed to parse p2p environment: %w", err)
  	}
  	p2pConfig.Environment = env.Environment(p2pEnviroment)
@@ -172,7 +194,7 @@ index b36400a..a4868b3 100644
  	p2pConfig.DiscoveryNamespace = getEnvOrDefault("P2P_DISCOVERY_NAMESPACE", "primev-poc")
  
  	verificationInterval := getEnvOrDefault("VERIFICATION_INTERVAL", "10s")
-@@ -377,6 +394,11 @@ func readFromEnv() (*SequencerConfig, error) {
+@@ -377,6 +396,11 @@ func readFromEnv() (*SequencerConfig, error) {
  		return nil, fmt.Errorf("failed to parse VERIFICATION_INTERVAL: %w", err)
  	}
  
@@ -184,7 +206,7 @@ index b36400a..a4868b3 100644
  	return &SequencerConfig{
  		RpcPort:                 rpcPort,
  		ApiPort:                 apiPort,
-@@ -388,5 +410,6 @@ func readFromEnv() (*SequencerConfig, error) {
+@@ -388,5 +412,6 @@ func readFromEnv() (*SequencerConfig, error) {
  		KeyperSetManagerAddress: keyperSetManagerAddress,
  		KeyBroadcastAddress:     keyBroadcastAddress,
  		VerificationInterval:    interval,

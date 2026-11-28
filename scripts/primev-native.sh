@@ -189,7 +189,7 @@ up() {
         exit 1
     fi
     cd "$config"
-    logs="$work/logs"
+    logs=${PRIMEV_LOG_DIR:-"$work/logs"}
     mkdir -p "$logs"
     pids=()
     names=()
@@ -206,6 +206,10 @@ up() {
         exit 1
     fi
     start bootnode "$work/bin/mev-commit" --config "$config/bootnode.yaml" --peer-type bootnode
+    if [[ -n ${PRIMEV_BOOTNODE_ADDR:-} ]] && ! wait_for_grpc "$PRIMEV_BOOTNODE_ADDR" "$!"; then
+        printf 'Primev bootnode did not start listening. See %s.\n' "$logs/bootnode.log" >&2
+        return 1
+    fi
     start bidder "$work/bin/mev-commit" --config "$config/bidder.yaml" --peer-type bidder \
         --provider-whitelist "$PRIMEV_PROVIDER_ADDRESSES"
     for n in 1 2 3; do

@@ -1,0 +1,51 @@
+{
+  "runs": 10,
+  "nonempty_bids": 247,
+  "keyper_matched_distinct_provider_commitments": 741,
+  "verified_bid_derivations": 741,
+  "verified_provider_derivations": 741,
+  "changed_target_controls": 741,
+  "swapped_first_two_hashes_controls": 738,
+  "other_db_commitments_outside_matrix": 9,
+  "settlement_chain_id": 31338,
+  "pinned_mev_commit": "79f1e932be5a3bfe7cd6c984be738c2d027e8bad",
+  "db_files_at_audit": [
+    {
+      "name": "000076.sst",
+      "sha256": "93d49e75f214433a2f7a98a6f108410c1e06637f54ff6fcca413519a1ad912c6"
+    },
+    {
+      "name": "000077.log",
+      "sha256": "81cb68b807147f7c5ce303e297abf39e7d52bbc49ac1db01b6ae5f1db7a5e594"
+    },
+    {
+      "name": "000080.log",
+      "sha256": "9481d5956411b310ddbc723d6513d7df07e4b9b5f55cc9cd2db05c852ebda3f2"
+    },
+    {
+      "name": "000081.log",
+      "sha256": "27ec7de369c8e0c5faa1ca30edca7b8c5d034c25a77e57dc277f353678a0d7be"
+    },
+    {
+      "name": "000082.sst",
+      "sha256": "88a6514398d30612dc7579585fa5ace5db4962ea3fa404b68767734e8a19f930"
+    },
+    {
+      "name": "CURRENT",
+      "sha256": "cee53aaddae873a3860a7adc38b49c3e5efc19026a0aeda2694c61ba44cc3d82"
+    },
+    {
+      "name": "MANIFEST-000070",
+      "sha256": "15fe6a72c221db7da56ade3a980b5f8185020c6c21fa95a778675b9f66da0583"
+    },
+    {
+      "name": "MANIFEST-000078",
+      "sha256": "d46938fc73321121aa0e9bded803de265306da8b6a677a639c77da64741010be"
+    },
+    {
+      "name": "OPTIONS-000079",
+      "sha256": "1fa499bca2665c94784b0fe6be6d441e11f6fb46b67160cfa77838fda632ddff"
+    }
+  ],
+  "verification_source_sha256": "fb95fbd7f9e666a8d57bda00bc8de568d503d9436d7587b9abaa86a741b73735"
+}

@@ -6,7 +6,7 @@
 
 [满批实验方法](docs/experiments/full-batch/method.md) · [三条曲线](docs/experiments/full-batch/batch-curves.png) · [汇总 CSV](docs/experiments/full-batch/curves.csv) · [逐次运行数据](docs/experiments/full-batch/verified-runs.json)
 
-**下一轮持续来单实验（待执行）**固定发单速率，改变每批上限，测量实际成交吞吐、用户等待和队列积压。执行同学可按说明核对每轮的参数、计时边界和交付图表。[实验说明](docs/OPEN_LOOP_EXPERIMENT.zh-CN.md)
+**持续来单实验已完成 30 个配置，每格一次有效运行。** 三条路径使用相同的计划到达轨迹，比较成交吞吐、延迟、实际批量和积压。另有两组登记窗口补测，以及 Shutter 的目标块和交易顺序核对。[基线报告与图表](runs/open-loop/final-summary/REPORT.zh-CN.md) · [汇总 CSV](runs/open-loop/final-summary/summary.csv) · [登记窗口补测](runs/open-loop/registration-window8/RESULTS.zh-CN.md) · [Shutter 履约核对](runs/open-loop/shutter-fulfillment-audit/AUDIT.zh-CN.md) · [复现步骤](scripts/open_loop/README.zh-CN.md)
 
 Pinomarket 是一个 Go 研究原型，用于排序加密市场订单。CometBFT 先锁定本批订单及其执行顺序，验证节点随后释放解密份额。中继收齐委员会签名后，把整批提交给 Anvil 上的 Solidity 市场合约。
 

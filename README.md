@@ -6,7 +6,7 @@
 
 [Full-batch methodology (Chinese)](docs/experiments/full-batch/method.md) · [Throughput and latency curves](docs/experiments/full-batch/batch-curves.png) · [Summary CSV](docs/experiments/full-batch/curves.csv) · [Per-run data](docs/experiments/full-batch/verified-runs.json)
 
-**Planned open-loop experiment.** At each fixed arrival rate, vary the batch limit and measure completed swaps per second, time from arrival to execution, and queue growth. The plan specifies the workload, measurement window and figures for each run. [Experiment instructions (Chinese)](docs/OPEN_LOOP_EXPERIMENT.zh-CN.md)
+**The open-loop experiment covers 30 configurations, with one valid run per configuration.** The three paths use the same scheduled arrivals at each offered load. Two additional runs vary the registration window. A separate Shutter audit checks the committed block and transaction order. [Baseline results](runs/open-loop/final-summary/REPORT.zh-CN.md) · [Summary CSV](runs/open-loop/final-summary/summary.csv) · [Registration window comparison](runs/open-loop/registration-window8/RESULTS.zh-CN.md) · [Shutter audit](runs/open-loop/shutter-fulfillment-audit/AUDIT.zh-CN.md) · [Reproduction steps](scripts/open_loop/README.zh-CN.md)
 
 Pinomarket is a Go research prototype for ordering encrypted market orders. CometBFT locks a batch and its execution order before validators release decryption shares. A relay then submits the committee-signed batch to a Solidity market on Anvil.
 

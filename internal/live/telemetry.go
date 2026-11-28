@@ -211,6 +211,7 @@ func (n *liveNode) routes() *http.ServeMux {
 	mux := http.NewServeMux()
 	mux.HandleFunc("/health", n.telemetry.wrap("/health", n.health))
 	mux.HandleFunc("/state", n.telemetry.wrap("/state", n.state))
+	mux.HandleFunc("/progress", n.progress)
 	mux.HandleFunc("/submit", n.telemetry.wrap("/submit", n.submit))
 	if n.cfg.Manifest.Policy.DirectBatch {
 		mux.HandleFunc("/direct-gossip", n.telemetry.wrap("/direct-gossip", n.directGossip))

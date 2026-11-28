@@ -232,6 +232,7 @@ func RunCLI(args []string) error {
 	nodes := fs.Int("nodes", 5, "validator count")
 	t := fs.Int("threshold", 3, "decryption threshold")
 	direct := fs.Bool("direct-batch", false, "init: let nodes assemble and directly lock certified batches")
+	extraWallets := fs.Int("extra-wallets", 0, "init: create independent EVM test wallets named trader-0, trader-1, ...")
 	entry := fs.String("entry", "", "submit: one direct-mode entry node, e.g. node-1")
 	capacity := fs.Int("queue-capacity", 30, "global queue capacity")
 	service := fs.Int("service-capacity", 2, "orders per service")
@@ -286,7 +287,7 @@ func RunCLI(args []string) error {
 				*service = 10
 			}
 		}
-		m, err := InitNetwork(*dir, InitOptions{DirectBatch: *direct, Nodes: *nodes, Threshold: *t, QueueCapacity: *capacity, ServiceCapacity: *service, BasePort: *base, APIPort: *api, WindowBlocks: *window, BlockInterval: *interval, Ordering: *ordering, Ingress: *ingress, Aion: aion, EVM: *evm, EVMListing: *evmListingFlag})
+		m, err := InitNetwork(*dir, InitOptions{ExtraWallets: *extraWallets, DirectBatch: *direct, Nodes: *nodes, Threshold: *t, QueueCapacity: *capacity, ServiceCapacity: *service, BasePort: *base, APIPort: *api, WindowBlocks: *window, BlockInterval: *interval, Ordering: *ordering, Ingress: *ingress, Aion: aion, EVM: *evm, EVMListing: *evmListingFlag})
 		if err != nil {
 			return err
 		}

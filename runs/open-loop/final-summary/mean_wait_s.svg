@@ -1,0 +1,135 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1125 447"><rect width="100%" height="100%" fill="white"/>
+<text x="20.00" y="29.00" font-family="sans-serif" font-size="21" text-anchor="start" fill="#182126">Arrival-to-swap wait (s)</text>
+<line x1="24.00" y1="53.00" x2="46.00" y2="53.00" stroke="#007264" stroke-width="3"/>
+<text x="52.00" y="57.00" font-family="sans-serif" font-size="13" text-anchor="start" fill="#182126">direct</text>
+<line x1="173.00" y1="53.00" x2="195.00" y2="53.00" stroke="#9d471a" stroke-width="3"/>
+<text x="201.00" y="57.00" font-family="sans-serif" font-size="13" text-anchor="start" fill="#182126">registered</text>
+<line x1="322.00" y1="53.00" x2="344.00" y2="53.00" stroke="#345fac" stroke-width="3"/>
+<text x="350.00" y="57.00" font-family="sans-serif" font-size="13" text-anchor="start" fill="#182126">shutter</text>
+<text x="197.00" y="90.00" font-family="sans-serif" font-size="15" text-anchor="middle" fill="#182126">Arrival rate 0.3 orders/s</text>
+<line x1="57.00" y1="290.00" x2="346.00" y2="290.00" stroke="#dae1e3" stroke-width="1"/>
+<text x="53.00" y="294.00" font-family="sans-serif" font-size="11" text-anchor="end" fill="#182126">0.00</text>
+<line x1="57.00" y1="247.75" x2="346.00" y2="247.75" stroke="#dae1e3" stroke-width="1"/>
+<text x="53.00" y="251.75" font-family="sans-serif" font-size="11" text-anchor="end" fill="#182126">10.51</text>
+<line x1="57.00" y1="205.50" x2="346.00" y2="205.50" stroke="#dae1e3" stroke-width="1"/>
+<text x="53.00" y="209.50" font-family="sans-serif" font-size="11" text-anchor="end" fill="#182126">21.02</text>
+<line x1="57.00" y1="163.25" x2="346.00" y2="163.25" stroke="#dae1e3" stroke-width="1"/>
+<text x="53.00" y="167.25" font-family="sans-serif" font-size="11" text-anchor="end" fill="#182126">31.53</text>
+<line x1="57.00" y1="121.00" x2="346.00" y2="121.00" stroke="#dae1e3" stroke-width="1"/>
+<text x="53.00" y="125.00" font-family="sans-serif" font-size="11" text-anchor="end" fill="#182126">42.04</text>
+<text x="85.00" y="310.00" font-family="sans-serif" font-size="12" text-anchor="middle" fill="#182126">4</text>
+<text x="202.50" y="310.00" font-family="sans-serif" font-size="12" text-anchor="middle" fill="#182126">8</text>
+<text x="320.00" y="310.00" font-family="sans-serif" font-size="12" text-anchor="middle" fill="#182126">16</text>
+<text x="197.00" y="331.00" font-family="sans-serif" font-size="12" text-anchor="middle" fill="#182126">Configured batch cap</text>
+<line x1="82.00" y1="252.81" x2="82.00" y2="252.81" stroke="#007264" stroke-width="2"/>
+<circle cx="82.00" cy="252.81" r="4" fill="#007264"><title>direct, cap 4, mean 9.251</title></circle>
+<line x1="82.00" y1="252.81" x2="199.50" y2="249.71" stroke="#007264" stroke-width="2"/>
+<line x1="199.50" y1="249.71" x2="199.50" y2="249.71" stroke="#007264" stroke-width="2"/>
+<circle cx="199.50" cy="249.71" r="4" fill="#007264"><title>direct, cap 8, mean 10.02</title></circle>
+<line x1="199.50" y1="249.71" x2="317.00" y2="249.33" stroke="#007264" stroke-width="2"/>
+<line x1="317.00" y1="249.33" x2="317.00" y2="249.33" stroke="#007264" stroke-width="2"/>
+<circle cx="317.00" cy="249.33" r="4" fill="#007264"><title>direct, cap 16, mean 10.12</title></circle>
+<text x="27.00" y="359.00" font-family="sans-serif" font-size="12" text-anchor="start" fill="#007264">direct: 54/54  |  54/54  |  54/54</text>
+<line x1="85.00" y1="246.53" x2="85.00" y2="246.53" stroke="#9d471a" stroke-width="2"/>
+<circle cx="85.00" cy="246.53" r="4" fill="#9d471a"><title>registered, cap 4, mean 10.81</title></circle>
+<line x1="85.00" y1="246.53" x2="202.50" y2="246.93" stroke="#9d471a" stroke-width="2"/>
+<line x1="202.50" y1="246.93" x2="202.50" y2="246.93" stroke="#9d471a" stroke-width="2"/>
+<circle cx="202.50" cy="246.93" r="4" fill="#9d471a"><title>registered, cap 8, mean 10.71</title></circle>
+<line x1="202.50" y1="246.93" x2="320.00" y2="246.66" stroke="#9d471a" stroke-width="2"/>
+<line x1="320.00" y1="246.66" x2="320.00" y2="246.66" stroke="#9d471a" stroke-width="2"/>
+<circle cx="320.00" cy="246.66" r="4" fill="#9d471a"><title>registered, cap 16, mean 10.78</title></circle>
+<text x="27.00" y="378.00" font-family="sans-serif" font-size="12" text-anchor="start" fill="#9d471a">registered: 42/54  |  43/54  |  40/54</text>
+<line x1="88.00" y1="263.26" x2="88.00" y2="263.26" stroke="#345fac" stroke-width="2"/>
+<circle cx="88.00" cy="263.26" r="4" fill="#345fac"><title>shutter, cap 4, mean 6.65</title></circle>
+<line x1="88.00" y1="263.26" x2="205.50" y2="263.42" stroke="#345fac" stroke-width="2"/>
+<line x1="205.50" y1="263.42" x2="205.50" y2="263.42" stroke="#345fac" stroke-width="2"/>
+<circle cx="205.50" cy="263.42" r="4" fill="#345fac"><title>shutter, cap 8, mean 6.611</title></circle>
+<line x1="205.50" y1="263.42" x2="323.00" y2="263.02" stroke="#345fac" stroke-width="2"/>
+<line x1="323.00" y1="263.02" x2="323.00" y2="263.02" stroke="#345fac" stroke-width="2"/>
+<circle cx="323.00" cy="263.02" r="4" fill="#345fac"><title>shutter, cap 16, mean 6.711</title></circle>
+<text x="27.00" y="397.00" font-family="sans-serif" font-size="12" text-anchor="start" fill="#345fac">shutter: 54/54  |  54/54  |  54/54</text>
+<text x="572.00" y="90.00" font-family="sans-serif" font-size="15" text-anchor="middle" fill="#182126">Arrival rate 0.8 orders/s</text>
+<line x1="432.00" y1="290.00" x2="721.00" y2="290.00" stroke="#dae1e3" stroke-width="1"/>
+<text x="428.00" y="294.00" font-family="sans-serif" font-size="11" text-anchor="end" fill="#182126">0.00</text>
+<line x1="432.00" y1="247.75" x2="721.00" y2="247.75" stroke="#dae1e3" stroke-width="1"/>
+<text x="428.00" y="251.75" font-family="sans-serif" font-size="11" text-anchor="end" fill="#182126">10.51</text>
+<line x1="432.00" y1="205.50" x2="721.00" y2="205.50" stroke="#dae1e3" stroke-width="1"/>
+<text x="428.00" y="209.50" font-family="sans-serif" font-size="11" text-anchor="end" fill="#182126">21.02</text>
+<line x1="432.00" y1="163.25" x2="721.00" y2="163.25" stroke="#dae1e3" stroke-width="1"/>
+<text x="428.00" y="167.25" font-family="sans-serif" font-size="11" text-anchor="end" fill="#182126">31.53</text>
+<line x1="432.00" y1="121.00" x2="721.00" y2="121.00" stroke="#dae1e3" stroke-width="1"/>
+<text x="428.00" y="125.00" font-family="sans-serif" font-size="11" text-anchor="end" fill="#182126">42.04</text>
+<text x="460.00" y="310.00" font-family="sans-serif" font-size="12" text-anchor="middle" fill="#182126">4</text>
+<text x="577.50" y="310.00" font-family="sans-serif" font-size="12" text-anchor="middle" fill="#182126">8</text>
+<text x="695.00" y="310.00" font-family="sans-serif" font-size="12" text-anchor="middle" fill="#182126">16</text>
+<text x="572.00" y="331.00" font-family="sans-serif" font-size="12" text-anchor="middle" fill="#182126">Configured batch cap</text>
+<line x1="457.00" y1="264.86" x2="457.00" y2="264.86" stroke="#007264" stroke-width="2"/>
+<circle cx="457.00" cy="264.86" r="4" fill="#007264"><title>direct, cap 4, mean 6.254</title></circle>
+<line x1="457.00" y1="264.86" x2="574.50" y2="253.66" stroke="#007264" stroke-width="2"/>
+<line x1="574.50" y1="253.66" x2="574.50" y2="253.66" stroke="#007264" stroke-width="2"/>
+<circle cx="574.50" cy="253.66" r="4" fill="#007264"><title>direct, cap 8, mean 9.039</title></circle>
+<line x1="574.50" y1="253.66" x2="692.00" y2="240.85" stroke="#007264" stroke-width="2"/>
+<line x1="692.00" y1="240.85" x2="692.00" y2="240.85" stroke="#007264" stroke-width="2"/>
+<circle cx="692.00" cy="240.85" r="4" fill="#007264"><title>direct, cap 16, mean 12.23</title></circle>
+<text x="402.00" y="359.00" font-family="sans-serif" font-size="12" text-anchor="start" fill="#007264">direct: 144/144  |  144/144  |  144/144</text>
+<line x1="460.00" y1="234.67" x2="460.00" y2="234.67" stroke="#9d471a" stroke-width="2"/>
+<circle cx="460.00" cy="234.67" r="4" fill="#9d471a"><title>registered, cap 4, mean 13.76</title></circle>
+<line x1="460.00" y1="234.67" x2="577.50" y2="235.96" stroke="#9d471a" stroke-width="2"/>
+<line x1="577.50" y1="235.96" x2="577.50" y2="235.96" stroke="#9d471a" stroke-width="2"/>
+<circle cx="577.50" cy="235.96" r="4" fill="#9d471a"><title>registered, cap 8, mean 13.44</title></circle>
+<line x1="577.50" y1="235.96" x2="695.00" y2="237.02" stroke="#9d471a" stroke-width="2"/>
+<line x1="695.00" y1="237.02" x2="695.00" y2="237.02" stroke="#9d471a" stroke-width="2"/>
+<circle cx="695.00" cy="237.02" r="4" fill="#9d471a"><title>registered, cap 16, mean 13.18</title></circle>
+<text x="402.00" y="378.00" font-family="sans-serif" font-size="12" text-anchor="start" fill="#9d471a">registered: 76/144  |  76/144  |  76/144</text>
+<line x1="463.00" y1="224.84" x2="463.00" y2="224.84" stroke="#345fac" stroke-width="2"/>
+<circle cx="463.00" cy="224.84" r="4" fill="#345fac"><title>shutter, cap 4, mean 16.21</title></circle>
+<line x1="463.00" y1="224.84" x2="580.50" y2="267.56" stroke="#345fac" stroke-width="2"/>
+<line x1="580.50" y1="267.56" x2="580.50" y2="267.56" stroke="#345fac" stroke-width="2"/>
+<circle cx="580.50" cy="267.56" r="4" fill="#345fac"><title>shutter, cap 8, mean 5.581</title></circle>
+<line x1="580.50" y1="267.56" x2="698.00" y2="267.08" stroke="#345fac" stroke-width="2"/>
+<line x1="698.00" y1="267.08" x2="698.00" y2="267.08" stroke="#345fac" stroke-width="2"/>
+<circle cx="698.00" cy="267.08" r="4" fill="#345fac"><title>shutter, cap 16, mean 5.7</title></circle>
+<text x="402.00" y="397.00" font-family="sans-serif" font-size="12" text-anchor="start" fill="#345fac">shutter: 76/144  |  144/144  |  144/144</text>
+<text x="947.00" y="90.00" font-family="sans-serif" font-size="15" text-anchor="middle" fill="#182126">Arrival rate 1.6 orders/s</text>
+<line x1="807.00" y1="290.00" x2="1096.00" y2="290.00" stroke="#dae1e3" stroke-width="1"/>
+<text x="803.00" y="294.00" font-family="sans-serif" font-size="11" text-anchor="end" fill="#182126">0.00</text>
+<line x1="807.00" y1="247.75" x2="1096.00" y2="247.75" stroke="#dae1e3" stroke-width="1"/>
+<text x="803.00" y="251.75" font-family="sans-serif" font-size="11" text-anchor="end" fill="#182126">10.51</text>
+<line x1="807.00" y1="205.50" x2="1096.00" y2="205.50" stroke="#dae1e3" stroke-width="1"/>
+<text x="803.00" y="209.50" font-family="sans-serif" font-size="11" text-anchor="end" fill="#182126">21.02</text>
+<line x1="807.00" y1="163.25" x2="1096.00" y2="163.25" stroke="#dae1e3" stroke-width="1"/>
+<text x="803.00" y="167.25" font-family="sans-serif" font-size="11" text-anchor="end" fill="#182126">31.53</text>
+<line x1="807.00" y1="121.00" x2="1096.00" y2="121.00" stroke="#dae1e3" stroke-width="1"/>
+<text x="803.00" y="125.00" font-family="sans-serif" font-size="11" text-anchor="end" fill="#182126">42.04</text>
+<text x="835.00" y="310.00" font-family="sans-serif" font-size="12" text-anchor="middle" fill="#182126">4</text>
+<text x="952.50" y="310.00" font-family="sans-serif" font-size="12" text-anchor="middle" fill="#182126">8</text>
+<text x="1070.00" y="310.00" font-family="sans-serif" font-size="12" text-anchor="middle" fill="#182126">16</text>
+<text x="947.00" y="331.00" font-family="sans-serif" font-size="12" text-anchor="middle" fill="#182126">Configured batch cap</text>
+<line x1="832.00" y1="121.00" x2="832.00" y2="121.00" stroke="#007264" stroke-width="2"/>
+<circle cx="832.00" cy="121.00" r="4" fill="#007264"><title>direct, cap 4, mean 42.04</title></circle>
+<line x1="832.00" y1="121.00" x2="949.50" y2="242.62" stroke="#007264" stroke-width="2"/>
+<line x1="949.50" y1="242.62" x2="949.50" y2="242.62" stroke="#007264" stroke-width="2"/>
+<circle cx="949.50" cy="242.62" r="4" fill="#007264"><title>direct, cap 8, mean 11.79</title></circle>
+<line x1="949.50" y1="242.62" x2="1067.00" y2="239.56" stroke="#007264" stroke-width="2"/>
+<line x1="1067.00" y1="239.56" x2="1067.00" y2="239.56" stroke="#007264" stroke-width="2"/>
+<circle cx="1067.00" cy="239.56" r="4" fill="#007264"><title>direct, cap 16, mean 12.55</title></circle>
+<text x="777.00" y="359.00" font-family="sans-serif" font-size="12" text-anchor="start" fill="#007264">direct: 288/288  |  288/288  |  288/288</text>
+<line x1="835.00" y1="227.70" x2="835.00" y2="227.70" stroke="#9d471a" stroke-width="2"/>
+<circle cx="835.00" cy="227.70" r="4" fill="#9d471a"><title>registered, cap 4, mean 15.5</title></circle>
+<line x1="835.00" y1="227.70" x2="952.50" y2="228.80" stroke="#9d471a" stroke-width="2"/>
+<line x1="952.50" y1="228.80" x2="952.50" y2="228.80" stroke="#9d471a" stroke-width="2"/>
+<circle cx="952.50" cy="228.80" r="4" fill="#9d471a"><title>registered, cap 8, mean 15.22</title></circle>
+<line x1="952.50" y1="228.80" x2="1070.00" y2="229.33" stroke="#9d471a" stroke-width="2"/>
+<line x1="1070.00" y1="229.33" x2="1070.00" y2="229.33" stroke="#9d471a" stroke-width="2"/>
+<circle cx="1070.00" cy="229.33" r="4" fill="#9d471a"><title>registered, cap 16, mean 15.09</title></circle>
+<text x="777.00" y="378.00" font-family="sans-serif" font-size="12" text-anchor="start" fill="#9d471a">registered: 77/288  |  76/288  |  73/288</text>
+<line x1="838.00" y1="224.35" x2="838.00" y2="224.35" stroke="#345fac" stroke-width="2"/>
+<circle cx="838.00" cy="224.35" r="4" fill="#345fac"><title>shutter, cap 4, mean 16.33</title></circle>
+<line x1="838.00" y1="224.35" x2="955.50" y2="233.41" stroke="#345fac" stroke-width="2"/>
+<line x1="955.50" y1="233.41" x2="955.50" y2="233.41" stroke="#345fac" stroke-width="2"/>
+<circle cx="955.50" cy="233.41" r="4" fill="#345fac"><title>shutter, cap 8, mean 14.07</title></circle>
+<line x1="955.50" y1="233.41" x2="1073.00" y2="265.81" stroke="#345fac" stroke-width="2"/>
+<line x1="1073.00" y1="265.81" x2="1073.00" y2="265.81" stroke="#345fac" stroke-width="2"/>
+<circle cx="1073.00" cy="265.81" r="4" fill="#345fac"><title>shutter, cap 16, mean 6.016</title></circle>
+<text x="777.00" y="397.00" font-family="sans-serif" font-size="12" text-anchor="start" fill="#345fac">shutter: 78/288  |  152/288  |  288/288</text>
+<text x="20.00" y="429.00" font-family="sans-serif" font-size="12" text-anchor="start" fill="#182126">Points are run means; bars span observed runs. Labels show cohort swaps/arrivals in batch-cap order.</text></svg>
