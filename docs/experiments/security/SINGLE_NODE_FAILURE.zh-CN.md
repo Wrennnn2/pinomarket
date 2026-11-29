@@ -14,20 +14,20 @@
 | `trial-02` | `node-5`，PID 18009，09:06:44.620984，受理后、锁序前，高度 2 | 高度 4–33，连续 30 个，每块 4 签名 | 每单 4 份 | 4 个不同存活成员 | `0x41e27ce03667ae30a6c9b2a6ead35bf2593157bf821524fac4e799c9a7401cab` | PASS，9/9 | 44.536435 秒 |
 | `trial-03` | `node-5`，PID 18158，09:07:42.333852，受理后、锁序前，高度 2 | 高度 4–33，连续 30 个，每块 4 签名 | 每单 4 份 | 4 个不同存活成员 | `0xc06cb4a0e82452f3ef88f4042b5398b3399af6fd62cac5e1a4d14942ac997f71` | PASS，9/9 | 44.790675 秒 |
 
-每个 `PASS` 均基于本轮归档的状态机重放、签名核验、原始 Anvil 回执和链上对账。原先保留的 `trial-01` 与两轮新增尝试均通过，三轮各 98 项归档摘要已校验。 [三轮复核汇总](../../../runs/security/node-failure/three-trial-verification.json)
+每个 `PASS` 均基于本轮归档的状态机重放、签名核验、原始 Anvil 回执和链上对账。原先保留的 `trial-01` 与两轮新增尝试均通过，三轮各 98 项归档摘要已校验。本地复核汇总位于 `runs/security/node-failure/three-trial-verification.json`。
 
 ## 配置与隔离
 
 | 参数 | 三轮配置 |
 | --- | --- |
-| Worktree | `/Users/elena/Documents/ChatGPT/pinomarket-node-failure` |
+| Worktree | 独立的 Single-node Failure worktree |
 | 分支与基线 | `exp/single-node-failure` · `8b9a332b4057e5b1919dafcecac1eb7aa873ccc4` |
 | Validator | 5 个独立等权进程，故障数 `f=1`，共识法定人数 `q=4`，解密门限 `t=3`，EVM 签名门限 4 |
 | 当前协议参数 | Common Registration，`identity` 排序，登记窗口 24 块，配置提交间隔 500 ms，队列容量 30、服务批次容量 2 |
 | 工具 | macOS ARM64，Python 3.9.6，Go 1.23.12，CometBFT v0.38.26，Anvil/Cast/Forge 1.7.1，solc 0.8.24 |
 | EVM | 独立 loopback Anvil，chain ID 31337，手动挖块，分别在端口 31061、40187、33838 启动 |
 
-每轮独立初始化市场和五个 Validator，在不同目录生成 CometBFT home、数据库、密钥和两笔新的加密订单。三轮的网络会话、端口、进程、订单 ID、锁 ID、部署交易、结算交易及结算块哈希各不相同。三套链使用相同的默认 Anvil 部署者，其首笔部署均生成合约地址 `0x5fbdb2315678afecb367f032d93f642f64180aa3`。每轮均从区块 1 的新部署开始，并独立检查初始余额及 nonce。 [工具链与构建记录](../../../runs/security/node-failure/toolchain/PROVENANCE.md)
+每轮独立初始化市场和五个 Validator，在不同目录生成 CometBFT home、数据库、密钥和两笔新的加密订单。三轮的网络会话、端口、进程、订单 ID、锁 ID、部署交易、结算交易及结算块哈希各不相同。三套链使用相同的默认 Anvil 部署者，其首笔部署均生成合约地址 `0x5fbdb2315678afecb367f032d93f642f64180aa3`。每轮均从区块 1 的新部署开始，并独立检查初始余额及 nonce。本地工具链与构建记录位于 `runs/security/node-failure/toolchain/PROVENANCE.md`。
 
 ## 故障注入与九项验收
 
@@ -62,24 +62,26 @@ CometBFT 中的 `awaiting_evm` 表示协议已揭示订单并可交给执行。�
 
 - **Crash Fault 与 Byzantine Fault。** 本实验注入的是 crash-stop，故障进程退出后保持离线。Byzantine Fault 允许故障节点任意偏离协议，例如向不同节点发送矛盾消息。本轮结论限于前者。 [Lamport、Shostak 与 Pease，1982](https://www.microsoft.com/en-us/research/publication/byzantine-generals-problem/)
 - **实际进展与一般 Liveness。** 三轮均观察到同机 loopback、固定节点、受理后至登记前这一个故障时点的端到端进展。一般活性保证还要明确网络时序、故障模型与协议前提；三轮记录属于这组条件下的实验证据。时间顺序由同机进程记录与签名时间戳相互印证。 [Dwork、Lynch 与 Stockmeyer，1988](https://groups.csail.mit.edu/tds/papers/Lynch/jacm88.pdf)
-- **失败及重试。** 两个新增 trial 均首次通过，首轮原始记录完整保留。最初准备工具链时的 TLS 与下载超时，以及 Go 1.23 默认用户遥测目录时间戳更新，详见构建记录。复现构建使用 worktree 内的 `TEST_TELEMETRY_DIR`。本次复核将 Go 的可变精度时间戳标准化后交给 Python 3.9 解析。 [工具链记录](../../../runs/security/node-failure/toolchain/PROVENANCE.md)
+- **失败及重试。** 两个新增 trial 均首次通过，首轮原始记录完整保留。最初准备工具链时的 TLS 与下载超时，以及 Go 1.23 默认用户遥测目录时间戳更新，详见构建记录。复现构建使用 worktree 内的 `TEST_TELEMETRY_DIR`。本次复核将 Go 的可变精度时间戳标准化后交给 Python 3.9 解析。
 
 ## 本地证据
 
-下列索引指向指定 worktree 内的原始归档。每轮还保留 `timeline.jsonl`、`ports.json`、`run-config.json`、两个受理回执、前后状态快照、逐块 CometBFT 原始响应及完整进程日志。原始运行数据由 Git 忽略，私有配置、开发密钥及包含助记词的 Anvil 启动日志留在本地。
+原始归档保存在实验 worktree 的 `runs/security/node-failure/` 下，各轮目录为 `trial-01/`、`trial-02/`、`trial-03/`。原始运行数据由 Git 忽略，私有配置、开发密钥及包含助记词的 Anvil 启动日志留在本地。
 
-| Trial | 完整目录 | 故障、共识与离线核验 | EVM 核验 | 完整性 |
-| --- | --- | --- | --- | --- |
-| 01 | [trial-01](../../../runs/security/node-failure/trial-01/) | [退出记录](../../../runs/security/node-failure/trial-01/fault.json) · [离线核验](../../../runs/security/node-failure/trial-01/offline-verification.json) | [原始回执](../../../runs/security/node-failure/trial-01/settlement-receipt.json) · [对账](../../../runs/security/node-failure/trial-01/evm-verification.json) | [SHA256SUMS](../../../runs/security/node-failure/trial-01/SHA256SUMS) |
-| 02 | [trial-02](../../../runs/security/node-failure/trial-02/) | [退出记录](../../../runs/security/node-failure/trial-02/fault.json) · [离线核验](../../../runs/security/node-failure/trial-02/offline-verification.json) | [原始回执](../../../runs/security/node-failure/trial-02/settlement-receipt.json) · [对账](../../../runs/security/node-failure/trial-02/evm-verification.json) | [SHA256SUMS](../../../runs/security/node-failure/trial-02/SHA256SUMS) |
-| 03 | [trial-03](../../../runs/security/node-failure/trial-03/) | [退出记录](../../../runs/security/node-failure/trial-03/fault.json) · [离线核验](../../../runs/security/node-failure/trial-03/offline-verification.json) | [原始回执](../../../runs/security/node-failure/trial-03/settlement-receipt.json) · [对账](../../../runs/security/node-failure/trial-03/evm-verification.json) | [SHA256SUMS](../../../runs/security/node-failure/trial-03/SHA256SUMS) |
+| 证据 | 每轮目录中的路径 |
+| --- | --- |
+| 退出记录与隔离 | `fault.json`、`timeline.jsonl`、`ports.json`、`run-config.json` |
+| 共识与独立核验 | `offline-verification.json`、`network-audit.json`、`comet/` |
+| EVM 回执与对账 | `settlement-receipt.json`、`evm-verification.json` |
+| 完整性 | `SHA256SUMS` |
+
+每轮目录也保留两笔订单的受理回执、前后状态快照和完整进程日志。
 
 ## 复现
 
-从指定 worktree 根目录运行以下命令。全新环境的下载、校验和隔离构建命令见 [工具链记录](../../../runs/security/node-failure/toolchain/PROVENANCE.md)。
+从仓库根目录运行以下命令。全新环境的下载、校验和隔离构建命令见本地工具链记录。
 
 ```bash
-cd /Users/elena/Documents/ChatGPT/pinomarket-node-failure
 TOOLCHAIN="$PWD/runs/security/node-failure/toolchain"
 export PATH="$TOOLCHAIN/foundry:$PATH"
 export XDG_CACHE_HOME="$TOOLCHAIN/xdg-cache"
