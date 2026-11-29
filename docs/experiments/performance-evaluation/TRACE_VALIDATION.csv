@@ -1,0 +1,5 @@
+offered_load_orders_s,valid_run_count,expected_valid_run_count,unique_recorded_trace_sha256,unique_recomputed_file_sha256,all_recorded_hashes_match_files,protocol_paths_covered,status,trace_sha256
+0.3,27,27,1,1,True,"direct,registered,shutter",PASS,cc136c4c689d20566355447519a1ed054495a4986bf6ac3b8995e2bc27bff68e
+0.4,9,9,1,1,True,"direct,registered,shutter",PASS,8e4a9199ab08b73629dcf85854dc469d762849a64571d7676359ce4b564cc016
+0.8,27,27,1,1,True,"direct,registered,shutter",PASS,3ff2500a2e71ed7331a8d4fcc2df59ef25f7e17a20a8e2ea03664f866fbf9544
+1.6,27,27,1,1,True,"direct,registered,shutter",PASS,0f42e1104ce4908af13dab47fc38890204b54ea35e78e7cd7ab0bc71341bf2e5
